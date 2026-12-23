@@ -55,6 +55,11 @@ export const translations = {
       ],
       mapTitle: "Localização - Largo 2 de Julho",
     },
+    availability: {
+      title: "Disponibilidade",
+      free: "Livre",
+      booked: "Ocupado",
+    },
     booking: {
       cta: "Reservar via WhatsApp",
     },
@@ -128,6 +133,11 @@ export const translations = {
       ],
       mapTitle: "Location - Largo 2 de Julho",
     },
+    availability: {
+      title: "Availability",
+      free: "Available",
+      booked: "Booked",
+    },
     booking: {
       cta: "Book via WhatsApp",
     },
@@ -200,6 +210,11 @@ export const translations = {
         "Fácil acceso a Av. Sete, Castro Alves y Campo Grande",
       ],
       mapTitle: "Ubicación - Largo 2 de Julho",
+    },
+    availability: {
+      title: "Disponibilidad",
+      free: "Libre",
+      booked: "Ocupado",
     },
     booking: {
       cta: "Reservar por WhatsApp",
