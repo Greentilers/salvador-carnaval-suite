@@ -1,23 +1,19 @@
 import HeroSection from "@/components/HeroSection";
-import LocationSection from "@/components/LocationSection";
-import ApartmentSection from "@/components/ApartmentSection";
 import GallerySection from "@/components/GallerySection";
-import DifferentialsSection from "@/components/DifferentialsSection";
-import CarnivalSection from "@/components/CarnivalSection";
+import ApartmentSection from "@/components/ApartmentSection";
+import LocationSection from "@/components/LocationSection";
 import BookingSection from "@/components/BookingSection";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
     <main>
       <HeroSection />
-      <LocationSection />
-      <ApartmentSection />
       <GallerySection />
-      <DifferentialsSection />
-      <CarnivalSection />
+      <ApartmentSection />
+      <LocationSection />
       <BookingSection />
-      <WhatsAppFloat />
+      <WhatsAppButton className="fixed bottom-5 right-5 z-40 p-4 shadow-xl" />
     </main>
   );
 };

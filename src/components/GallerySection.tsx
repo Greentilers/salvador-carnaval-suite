@@ -1,161 +1,122 @@
-import { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { rooms, tour } from "@/lib/photos";
+import { cn } from "@/lib/utils";
 
-import sala1 from "@/assets/CAB_8960.webp";
-import sala2 from "@/assets/CAB_9008.webp";
-import sala3 from "@/assets/CAB_8983.webp";
-import cozinha1 from "@/assets/CAB_9001.webp";
-import cozinha2 from "@/assets/CAB_9002.webp";
-import entrada1 from "@/assets/CAB_9005.webp";
-import entrada2 from "@/assets/CAB_8994.webp";
-import entrada3 from "@/assets/CAB_8992.webp";
-import banheiro1 from "@/assets/CAB_7841.webp";
-import banheiro2 from "@/assets/CAB_7842.webp";
-import quarto1 from "@/assets/CAB_8950.webp";
-import quarto2 from "@/assets/CAB_7827.webp";
-import quarto3 from "@/assets/CAB_7806.webp";
-import vista1 from "@/assets/CAB_7876.webp";
-import vista2 from "@/assets/CAB_7884.webp";
-import vista3 from "@/assets/CAB_7875.webp";
+// No desktop cada cômodo mostra 3 fotos; o resto abre pelo "+N". No celular a faixa inteira desliza.
+const PREVIEW = 3;
 
-const categoryKeys = ["entrada", "sala", "cozinha", "quarto", "banheiro", "vista"] as const;
-
-const categories = [
-  { key: "entrada" as const, images: [entrada1, entrada2, entrada3] },
-  { key: "sala" as const, images: [sala1, sala2, sala3] },
-  { key: "cozinha" as const, images: [cozinha1, cozinha2] },
-  { key: "quarto" as const, images: [quarto1, quarto2, quarto3] },
-  { key: "banheiro" as const, images: [banheiro1, banheiro2] },
-  { key: "vista" as const, images: [vista1, vista2, vista3] },
-];
-
-const allImages = categories.flatMap((c) => c.images);
-
-const captionKeys: (keyof typeof import("@/i18n/translations").translations.pt.gallery.captions)[] = [
-  "entrada1", "entrada2", "entrada3",
-  "sala1", "sala2", "sala3",
-  "cozinha1", "cozinha2",
-  "quarto1", "quarto2", "quarto3",
-  "banheiro1", "banheiro2",
-  "vista1", "vista2", "vista3",
-];
+const navButton =
+  "absolute top-1/2 hidden -translate-y-1/2 rounded-full bg-black/50 p-2 text-white/80 hover:text-white sm:block";
 
 const GallerySection = () => {
   const { t } = useLanguage();
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [activeCategoryKey, setActiveCategoryKey] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const touchX = useRef(0);
 
-  const getCategoryLabel = (key: string | null) => {
-    if (!key) return t.gallery.all;
-    const cat = categories.find((c) => c.key === key);
-    return cat ? t.gallery.categories[cat.key] : t.gallery.all;
-  };
+  const step = (delta: number) =>
+    setOpen((i) => (i === null ? i : (i + delta + tour.length) % tour.length));
 
-  const filteredImages =
-    activeCategoryKey === null
-      ? allImages
-      : categories.find((c) => c.key === activeCategoryKey)?.images ?? [];
-
-  const categoryButtons = [null, ...categoryKeys];
-
-  const openLightbox = (img: string) => {
-    setLightboxIndex(allImages.indexOf(img));
-  };
-
-  const getCaption = (index: number) => {
-    const key = captionKeys[index];
-    return key ? t.gallery.captions[key] ?? "" : "";
-  };
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIndex(null);
-      if (e.key === "ArrowLeft")
-        setLightboxIndex((prev) => (prev! - 1 + allImages.length) % allImages.length);
-      if (e.key === "ArrowRight")
-        setLightboxIndex((prev) => (prev! + 1) % allImages.length);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxIndex]);
+  const current = open === null ? null : tour[open];
 
   return (
-    <section className="py-20 md:py-28 bg-background">
-      <div className="container max-w-6xl mx-auto px-6">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground text-center mb-12">
-          {t.gallery.title}
-        </h2>
+    <section className="py-16 md:py-24">
+      <h2 className="mx-auto max-w-6xl px-5 text-3xl font-extrabold tracking-tight md:text-5xl">
+        {t.gallery.title}
+      </h2>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {categoryButtons.map((key) => {
-            const label = getCategoryLabel(key);
-            const isActive = activeCategoryKey === key;
-            return (
-              <button
-                key={key ?? "all"}
-                onClick={() => setActiveCategoryKey(key)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  isActive
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-secondary text-foreground hover:bg-primary/10"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+      {rooms.map((room) => {
+        const first = tour.findIndex((p) => p.room === room);
+        const photos = tour.filter((p) => p.room === room);
+        const hidden = photos.length - PREVIEW;
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-          {filteredImages.map((img, i) => (
-            <button
-              key={i}
-              onClick={() => openLightbox(img)}
-              className="aspect-[4/3] overflow-hidden rounded-lg group cursor-pointer"
+        return (
+          <div key={room} className="mx-auto mt-10 max-w-6xl md:mt-12 md:px-5">
+            <h3 className="flex items-baseline gap-3 px-5 text-xl font-bold md:px-0 md:text-2xl">
+              {t.gallery.rooms[room]}
+              <span className="text-base font-normal text-muted-foreground">
+                {photos.length} {t.gallery.photos}
+              </span>
+            </h3>
+            <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+              {photos.map((photo, k) => (
+                <li
+                  key={photo.src}
+                  className={cn("w-[85%] shrink-0 snap-center md:w-auto", k >= PREVIEW && "md:hidden")}
+                >
+                  <button
+                    onClick={() => setOpen(first + k)}
+                    className="relative block w-full overflow-hidden rounded-xl"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={`${t.gallery.rooms[room]} ${k + 1}`}
+                      width={1200}
+                      height={554}
+                      loading="lazy"
+                      className="aspect-[1200/554] w-full object-cover"
+                    />
+                    {k === PREVIEW - 1 && hidden > 0 && (
+                      <span className="absolute inset-0 hidden items-center justify-center bg-primary/70 text-3xl font-bold text-primary-foreground md:flex">
+                        +{hidden}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+
+      <Dialog.Root open={current !== null} onOpenChange={(isOpen) => !isOpen && setOpen(null)}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/95" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 text-white outline-none"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") step(-1);
+              if (e.key === "ArrowRight") step(1);
+            }}
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+            }}
+          >
+            {current && (
+              <>
+                <img
+                  src={current.src}
+                  alt=""
+                  className="max-h-[80dvh] w-full max-w-6xl object-contain"
+                />
+                <Dialog.Title className="flex gap-3 text-sm text-white/80">
+                  {t.gallery.rooms[current.room]}
+                  <span>
+                    {open! + 1} / {tour.length}
+                  </span>
+                </Dialog.Title>
+              </>
+            )}
+            <Dialog.Close
+              aria-label={t.gallery.close}
+              className="absolute right-3 top-3 rounded-full bg-black/50 p-2 text-white/80 hover:text-white"
             >
-              <img
-                src={img}
-                alt={`${t.gallery.imgAlt} ${i + 1}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
+              <X className="h-7 w-7" />
+            </Dialog.Close>
+            <button onClick={() => step(-1)} aria-label={t.gallery.prev} className={cn(navButton, "left-3")}>
+              <ChevronLeft className="h-8 w-8" />
             </button>
-          ))}
-        </div>
-      </div>
-
-      {lightboxIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center">
-          <button
-            onClick={() => setLightboxIndex(null)}
-            className="absolute top-4 right-4 text-white/70 hover:text-white z-10"
-          >
-            <X className="w-8 h-8" />
-          </button>
-          <button
-            onClick={() => setLightboxIndex((lightboxIndex - 1 + allImages.length) % allImages.length)}
-            className="absolute left-4 text-white/70 hover:text-white"
-          >
-            <ChevronLeft className="w-10 h-10" />
-          </button>
-          <img
-            src={allImages[lightboxIndex]}
-            alt={t.gallery.enlargedAlt}
-            className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
-          />
-          <p className="mt-4 text-white/90 text-center text-sm md:text-base max-w-[90vw] px-4">
-            {getCaption(lightboxIndex)}
-          </p>
-          <button
-            onClick={() => setLightboxIndex((lightboxIndex + 1) % allImages.length)}
-            className="absolute right-4 text-white/70 hover:text-white"
-          >
-            <ChevronRight className="w-10 h-10" />
-          </button>
-        </div>
-      )}
+            <button onClick={() => step(1)} aria-label={t.gallery.next} className={cn(navButton, "right-3")}>
+              <ChevronRight className="h-8 w-8" />
+            </button>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   );
 };

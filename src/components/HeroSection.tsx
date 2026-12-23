@@ -1,41 +1,47 @@
-import { MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImg from "@/assets/CAB_8988.webp";
-
-const getWhatsAppUrl = (message: string) =>
-  `https://wa.me/5511970125571?text=${encodeURIComponent(message)}`;
+import WhatsAppButton from "@/components/WhatsAppButton";
+import vista from "@/assets/fotos/01-vista.webp";
 
 const HeroSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <img
-        src={heroImg}
-        alt={t.hero.imgAlt}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      <div className="absolute inset-0 bg-primary/70" />
-
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-6 leading-tight">
-          {t.hero.title}
-        </h1>
-        <p className="font-body text-lg md:text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-          {t.hero.subtitle}
-        </p>
-
-        <a
-          href={getWhatsAppUrl(t.whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-lg"
-        >
-          <MessageCircle className="w-6 h-6" />
-          {t.hero.cta}
-        </a>
+    <header>
+      <div className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-5 pb-10 pt-24 md:pb-14 md:pt-28">
+          <h1 className="max-w-[20ch] text-balance text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
+            {t.hero.title}
+          </h1>
+          <div className="mt-6 flex flex-col items-start gap-8 md:mt-8 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-xl text-lg text-primary-foreground/80 md:text-xl">
+              {t.hero.subtitle}
+            </p>
+            <WhatsAppButton label={t.hero.cta} className="px-7 py-4 text-lg md:shrink-0" />
+          </div>
+        </div>
       </div>
-    </section>
+
+      {/* A foto fica metade sobre o azul, metade sobre o branco. */}
+      <div className="bg-[linear-gradient(hsl(var(--primary))_50%,transparent_50%)]">
+        <div className="mx-auto max-w-6xl px-5">
+          <img
+            src={vista}
+            alt={t.hero.imgAlt}
+            width={1200}
+            height={554}
+            className="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[1200/554]"
+          />
+        </div>
+      </div>
+
+      <ul className="mx-auto grid max-w-6xl gap-x-6 gap-y-4 px-5 py-8 sm:grid-cols-3 md:py-10">
+        {t.hero.facts.map((fact) => (
+          <li key={fact} className="border-l-2 border-accent pl-4 font-medium md:text-lg">
+            {fact}
+          </li>
+        ))}
+      </ul>
+    </header>
   );
 };
 
