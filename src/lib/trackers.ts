@@ -19,7 +19,8 @@ const addScript = (src: string, cfBeacon?: string) => {
 let loaded = false;
 
 // Só o ConsentBanner chama, depois do aceite: os dois rastreadores entram juntos ou nenhum entra.
-// A injeção automática do beacon da Cloudflare está desligada para os domínios do site (Configuration Rule na zona).
+// A injeção automática do beacon da Cloudflare está desligada para os domínios do site (Configuration Rule na zona),
+// menos em /cdn-cgi/rum, que continua recebendo os dados.
 export function loadTrackers() {
   if (loaded) return;
   loaded = true;
@@ -34,5 +35,9 @@ export function loadTrackers() {
   gtag("config", GA_ID);
   addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
 
-  addScript("https://static.cloudflareinsights.com/beacon.min.js", JSON.stringify({ token: CF_TOKEN }));
+  // Envia para o /cdn-cgi/rum do próprio domínio: o endereço padrão (cloudflareinsights.com) recusa o token de uma zona com proxy.
+  addScript(
+    "https://static.cloudflareinsights.com/beacon.min.js",
+    JSON.stringify({ token: CF_TOKEN, send: { to: "/cdn-cgi/rum" } }),
+  );
 }
