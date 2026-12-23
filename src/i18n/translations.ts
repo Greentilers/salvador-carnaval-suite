@@ -61,6 +61,12 @@ export const translations = {
     whatsapp: {
       ariaLabel: "Contato via WhatsApp",
     },
+    consent: {
+      label: "Medição de visitas",
+      text: "Este site mede as visitas com Google Analytics e Cloudflare Web Analytics.",
+      accept: "Aceitar os dois",
+      decline: "Não aceito, sair do site",
+    },
     whatsappMessage: "Olá! Tenho interesse no apartamento para o Carnaval de Salvador 2027.",
     notFound: {
       title: "404",
@@ -128,6 +134,12 @@ export const translations = {
     whatsapp: {
       ariaLabel: "Contact via WhatsApp",
     },
+    consent: {
+      label: "Visit measurement",
+      text: "This site measures visits with Google Analytics and Cloudflare Web Analytics.",
+      accept: "Accept both",
+      decline: "I don't accept, leave the site",
+    },
     whatsappMessage: "Hello! I'm interested in the apartment for Salvador Carnival 2027.",
     notFound: {
       title: "404",
@@ -194,6 +206,12 @@ export const translations = {
     },
     whatsapp: {
       ariaLabel: "Contacto vía WhatsApp",
+    },
+    consent: {
+      label: "Medición de visitas",
+      text: "Este sitio mide las visitas con Google Analytics y Cloudflare Web Analytics.",
+      accept: "Aceptar los dos",
+      decline: "No acepto, salir del sitio",
     },
     whatsappMessage: "¡Hola! Tengo interés en el apartamento para el Carnaval de Salvador 2027.",
     notFound: {
