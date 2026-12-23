@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 .worktrees/
+.wrangler/
 .claude/settings.local.json
 dist
 dist-ssr

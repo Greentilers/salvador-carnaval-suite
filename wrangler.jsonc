@@ -1,0 +1,12 @@
+{
+  // Static assets only: `npm run build` writes the site to dist, served as-is. No Worker script.
+  "name": "salvador-carnaval-suite",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // React Router renders the 404 page, so unknown paths get index.html.
+    "not_found_handling": "single-page-application"
+  },
+  // The hostname must have no A, AAAA or CNAME record, or the deploy fails with error 100117.
+  "routes": [{ "pattern": "carnaval.mauriciovieira.net", "custom_domain": true }]
+}
