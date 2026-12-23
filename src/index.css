@@ -1,31 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    /* Paleta tirada do apartamento: parede azul-marinho, paredes brancas, luminária de palha. */
     --background: 0 0% 100%;
-    --foreground: 213 56% 17%;
+    --foreground: 227 45% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 213 56% 17%;
+    --card-foreground: 227 45% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 213 56% 17%;
+    --popover-foreground: 227 45% 16%;
 
-    --primary: 213 66% 18%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 227 45% 22%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 213 56% 17%;
+    --secondary: 220 30% 96%;
+    --secondary-foreground: 227 45% 16%;
 
-    --muted: 210 33% 95%;
-    --muted-foreground: 213 20% 46%;
+    --muted: 220 30% 96%;
+    --muted-foreground: 227 15% 40%;
 
-    --accent: 205 65% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 37 46% 60%;
+    --accent-foreground: 227 45% 16%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -83,19 +82,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'DM Serif Display', serif;
-  }
-}
-
-@layer utilities {
-  .font-display {
-    font-family: 'DM Serif Display', serif;
-  }
-  .font-body {
-    font-family: 'Inter', sans-serif;
+    @apply bg-background text-foreground;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   }
 }

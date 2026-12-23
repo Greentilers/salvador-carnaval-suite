@@ -13,7 +13,7 @@ const LanguageSelector = () => {
 
   return (
     <div
-      className="fixed top-4 right-4 z-50 flex items-center gap-2 bg-background/95 backdrop-blur-sm border border-border rounded-full px-3 py-2 shadow-lg"
+      className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-background/95 backdrop-blur-sm border border-border rounded-full px-3 py-2 shadow-lg"
       role="group"
       aria-label="Seletor de idioma"
     >

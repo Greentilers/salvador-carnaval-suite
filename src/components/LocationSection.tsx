@@ -1,57 +1,30 @@
-import { MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const LocationSection = () => {
   const { t } = useLanguage();
-  const addresses = [
-    t.location.address1,
-    t.location.address2,
-    t.location.address3,
-    t.location.address4,
-  ];
 
   return (
-    <section className="py-20 md:py-28 bg-background">
-      <div className="container max-w-6xl mx-auto px-6">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground text-center mb-4">
-          {t.location.title}
-        </h2>
-        <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
-          {t.location.subtitle}
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            {addresses.map((text) => (
-              <div key={text} className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-accent mt-1 shrink-0" />
-                <span className="text-foreground text-lg">{text}</span>
-              </div>
+    <section className="bg-primary py-16 text-primary-foreground md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
+            {t.location.title}
+          </h2>
+          <p className="mt-5 text-lg text-primary-foreground/80">{t.location.lead}</p>
+          <ul className="mt-8 space-y-2 border-l-2 border-accent pl-4 text-lg">
+            {t.location.addresses.map((address) => (
+              <li key={address}>{address}</li>
             ))}
-
-            <div className="mt-8 p-6 bg-primary rounded-xl">
-              <p className="font-display text-2xl md:text-3xl font-bold text-primary-foreground">
-                {t.location.highlight}
-              </p>
-              <p className="text-primary-foreground/80 mt-2 font-body">
-                {t.location.highlightDesc}
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl overflow-hidden shadow-lg h-[400px]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8!2d-38.5145!3d-12.9867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7161b1!2sLargo%202%20de%20Julho%2C%20Salvador%20-%20BA!5e0!3m2!1spt-BR!2sbr!4v1"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={t.location.mapTitle}
-            />
-          </div>
+          </ul>
         </div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8!2d-38.5145!3d-12.9867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7161b1!2sLargo%202%20de%20Julho%2C%20Salvador%20-%20BA!5e0!3m2!1spt-BR!2sbr!4v1"
+          className="h-[360px] w-full rounded-2xl border-0 md:h-[440px]"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title={t.location.mapTitle}
+        />
       </div>
     </section>
   );
